@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS基础知识练习作业</title>
+    <style>
+        body { font-family: "微软雅黑", sans-serif; max-width: 800px; margin: 30px auto; padding: 20px; }
+        .section { background: #f8f9fa; padding: 18px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #42b983; }
+        h1 { color: #2c3e50; text-align: center; }
+        h3 { margin-top: 0; color: #34495e; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript 基础知识练习</h1>
+
+    <!-- 1. 变量定义 & 数据类型 -->
+    <div class="section">
+        <h3>1. 变量定义与数据类型</h3>
+        <p id="varResult"></p >
+    </div>
+
+    <!-- 2. 表达式与运算 -->
+    <div class="section">
+        <h3>2. 表达式与算术运算</h3>
+        <p id="exprResult"></p >
+    </div>
+
+    <!-- 3. 流程控制 -->
+    <div class="section">
+        <h3>3. 流程控制（if/for）</h3>
+        <p id="controlResult"></p >
+    </div>
+
+    <!-- 4. 函数 -->
+    <div class="section">
+        <h3>4. 函数定义与调用</h3>
+        <p id="funcResult"></p >
+    </div>
+
+    <script>
+        // ========== 1. 变量定义 & 数据类型 ==========
+        let studentName = "张安琪";    // 字符串 String
+        let studentAge = 20;           // 数字 Number
+        let isStudent = true;          // 布尔 Boolean
+        let hobbies = ["采访", "剪辑", "摄影"]; // 数组 Array
+        let studentInfo = {            // 对象 Object
+            major: "新闻传播学",
+            grade: "大二",
+            school: "西北师范大学"
+        };
+
+        // 输出到页面
+        document.getElementById("varResult").innerHTML = `
+            姓名：${studentName}（类型：${typeof studentName}）<br>
+            年龄：${studentAge}（类型：${typeof studentAge}）<br>
+            是否为学生：${isStudent}（类型：${typeof isStudent}）<br>
+            爱好：${hobbies.join("、")}（类型：${typeof hobbies}）<br>
+            专业：${studentInfo.major}，年级：${studentInfo.grade}（类型：${typeof studentInfo}）
+        `;
+
+        // ========== 2. 表达式与运算 ==========
+        let a = 15;
+        let b = 4;
+        let sum = a + b;
+        let sub = a - b;
+        let mul = a * b;
+        let div = a / b;
+        let remainder = a % b;
+        let strCombine = studentName + "是" + studentInfo.grade + "学生";
+
+        document.getElementById("exprResult").innerHTML = `
+            计算数a = ${a}，b = ${b}<br>
+            加法：${a} + ${b} = ${sum}<br>
+            减法：${a} - ${b} = ${sub}<br>
+            乘法：${a} × ${b} = ${mul}<br>
+            除法：${a} ÷ ${b} = ${div.toFixed(2)}<br>
+            取余：${a} % ${b} = ${remainder}<br>
+            字符串拼接：${strCombine}
+        `;
+
+        // ========== 3. 流程控制 ==========
+        let controlStr = "";
+        // if条件判断
+        if (studentAge >= 18) {
+            controlStr += "✅ 已成年，符合大学生年龄要求<br>";
+        } else {
+            controlStr += "❌ 未成年<br>";
+        }
+
+        // for循环（打印1-10的偶数）
+        controlStr += "for循环输出1-10的偶数：";
+        for (let i = 1; i <= 10; i++) {
+            if (i % 2 === 0) {
+                controlStr += i + " ";
+            }
+        }
+
+        document.getElementById("controlResult").innerHTML = controlStr;
+
+        // ========== 4. 函数 ==========
+        // 函数1：计算两数之和
+        function addNumbers(x, y) {
+            return x + y;
+        }
+        // 函数2：判断是否为偶数
+        function isEvenNumber(num) {
+            return num % 2 === 0 ? "是偶数" : "不是偶数";
+        }
+
+        // 调用函数
+        let addResult = addNumbers(88, 12);
+        let evenResult = isEvenNumber(studentAge);
+
+        document.getElementById("funcResult").innerHTML = `
+            调用addNumbers(88,12)，结果：${addResult}<br>
+            调用isEvenNumber(${studentAge})，结果：${evenResult}
+        `;
+
+        // 控制台输出（F12可查看）
+        console.log("JS基础作业执行完成！");
+    </script>
+</body>
+</html>
